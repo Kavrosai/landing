@@ -48,7 +48,14 @@
 - [Privacy](https://kavros.ai/privacy.html): privacy model for the website,
   employee chat, and customer deployments.
 - [Blog](https://kavros.ai/blog.html): technical deep dives on agent
-  security and prompt injection.
+  security and prompt injection. RSS: https://kavros.ai/feed.xml
+- [Comics](https://kavros.ai/comics.html): single-panel comics about the
+  ordinary ways AI governance goes sideways at work, published Tuesdays
+  and Thursdays.
+- [Agents built for you](https://kavros.ai/agents-built-for-you.html): if
+  nobody on the team builds AI agents, Kavros builds the agent inside the
+  customer's AWS account — scope-checked, data-screened, recorded, and
+  haltable mid-run.
 - [Can you prove what your AI agent touched?](https://kavros.ai/prove-what-your-agent-touched.html):
   the launch technical brief — the four questions security reviews ask,
   the propose→approve→sign→enforce→meter→prove chain, and an explicit
@@ -66,6 +73,10 @@
   are flagged at the publish and schedule gates while runs continue under the
   signed revision; source schema drift auto-suspends the capability so every
   call is refused before any query executes. Includes what it does not claim.
+- [Fail closed, on purpose](https://kavros.ai/fail-closed-posture.html):
+  what the governed path does when evidence is missing — refusal, the
+  baseline floor, suspension, the halt — and what the posture does not
+  claim.
 - [Documentation](https://docs.kavros.ai): deployment, integration (HTTP
   contract, CLI, Python hook), policy model, evidence exports.
 
