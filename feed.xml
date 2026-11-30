@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Kavros Insights</title>
+    <link>https://kavros.ai/blog.html</link>
+    <description>Technical briefs on governing AI agents, employee AI chat, and AI workflows — signed policy, DLP before egress, and cryptographic evidence.</description>
+    <language>en</language>
+    <copyright>Kavros</copyright>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://kavros.ai/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>Fail closed, on purpose: when the gate can't be verified</title>
+      <link>https://kavros.ai/fail-closed-posture.html</link>
+      <guid isPermaLink="true">https://kavros.ai/fail-closed-posture.html</guid>
+      <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Anoop Kulkarni</dc:creator>
+      <description>What the governed path actually does when evidence is missing: policy evaluation refuses, unverified quotes are never forwarded, unapproved policies fall back to the baseline floor, halted workloads get nothing. Including what this posture does not claim.</description>
+    </item>
+
+    <item>
+      <title>From plain English to a signed, scheduled run</title>
+      <link>https://kavros.ai/plain-english-to-signed-scheduled-run.html</link>
+      <guid isPermaLink="true">https://kavros.ai/plain-english-to-signed-scheduled-run.html</guid>
+      <pubDate>Fri, 25 Sep 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Anoop Kulkarni</dc:creator>
+      <description>How a non-programmer's plain-English request becomes an Ed25519-signed workflow revision with a pinned data scope, a governed schedule, and a hash-chained record — without a line of application code.</description>
+    </item>
+
+    <item>
+      <title>How workflow drift is caught: flagged, gated, suspended</title>
+      <link>https://kavros.ai/how-workflow-drift-is-caught.html</link>
+      <guid isPermaLink="true">https://kavros.ai/how-workflow-drift-is-caught.html</guid>
+      <pubDate>Fri, 25 Sep 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Anoop Kulkarni</dc:creator>
+      <description>Capability changes after a workflow is approved are flagged for review at the approval and scheduling gates; source schema drift suspends the capability — every call refused before any query executes. Both tiers verified on a live rehearsal deployment.</description>
+    </item>
+
+    <item>
+      <title>Can you prove what your AI agent touched?</title>
+      <link>https://kavros.ai/prove-what-your-agent-touched.html</link>
+      <guid isPermaLink="true">https://kavros.ai/prove-what-your-agent-touched.html</guid>
+      <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Anoop Kulkarni</dc:creator>
+      <description>The four questions every security review asks about AI agents — and the architecture that answers them with signed policies, DLP before egress, and cryptographic evidence. Includes what we do NOT claim.</description>
+    </item>
+
+    <item>
+      <title>CVE-2026-21852: How Cursor's AI Agent Mode Was Compromised</title>
+      <link>https://kavros.ai/cve-2026-21852.html</link>
+      <guid isPermaLink="true">https://kavros.ai/cve-2026-21852.html</guid>
+      <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Anoop Kulkarni</dc:creator>
+      <description>A deep-dive into the Cursor agent-mode prompt injection CVE: why prompt injection in agentic systems is fundamentally different from traditional injection, the lethal trifecta, and the architectural shift required to stop it.</description>
+    </item>
+  </channel>
+</rss>
