@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How do you track which APIs an AI agent can actually call? | Kavros</title>
+    <meta name="description" content="Declared tools, credential scope, observed calls, and runtime authority are four different answers to the same question. Here is what each source tells you, why logs cannot show blocked attempts, and the four-column inventory that finds the gap.">
+    <meta property="og:title" content="How do you track which APIs an AI agent can actually call?">
+    <meta property="og:description" content="Your IdP knows what the agent authenticated as. Your logs know what it did. Neither knows what it was allowed to do.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://kavros.ai/which-apis-can-an-agent-call.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#3b82f6',
+                        page: '#f8fafc',
+                        card: '#ffffff'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Menlo', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+    <link rel="canonical" href="https://kavros.ai/which-apis-can-an-agent-call.html">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How do you track which APIs an AI agent can actually call?",
+      "description": "Declared tools, credential scope, observed calls, and runtime authority are four different answers. What each source tells you, why logs cannot show blocked attempts, and the four-column inventory that finds the gap.",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "author": { "@type": "Person", "name": "Anoop Kulkarni" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kavros",
+        "url": "https://kavros.ai/",
+        "logo": { "@type": "ImageObject", "url": "https://kavros.ai/assets/logo.svg" }
+      },
+      "image": "https://kavros.ai/og-image.png",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://kavros.ai/which-apis-can-an-agent-call.html" },
+      "inLanguage": "en"
+    }
+    </script>
+    <meta property="og:image" content="https://kavros.ai/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://kavros.ai/og-image.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>body { background-color: #f8fafc; }</style>
+</head>
+
+<body class="bg-page text-slate-600 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white/80 backdrop-blur-md z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-xl font-bold text-slate-900">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'></path></svg>
+                Kavros
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm items-center">
+                <a href="index.html#products" class="hover:text-slate-900 transition">Products</a>
+                <a href="agents-built-for-you.html" class="hover:text-slate-900 transition">Built for you</a>
+                <a href="sandbox.html" class="hover:text-slate-900 transition">Sandbox</a>
+                <a href="blog.html" class="text-brand font-bold transition">Blog</a>
+                <a href="comics.html" class="hover:text-slate-900 transition">Comics</a>
+                <a href="security.html" class="hover:text-slate-900 transition">Security</a>
+                <a href="https://docs.kavros.ai" class="hover:text-slate-900 transition">Docs</a>
+                <a href="sandbox.html" class="bg-brand hover:bg-blue-500 text-white px-4 py-2 rounded-md font-medium transition">Interactive Demo</a>
+            </div>
+            <button id="menu-btn" class="md:hidden text-slate-600 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden flex-col space-y-3 px-6 pb-4 text-sm">
+            <a href="index.html#products" class="block hover:text-slate-900 transition">Products</a>
+            <a href="agents-built-for-you.html" class="block hover:text-slate-900 transition">Built for you</a>
+            <a href="sandbox.html" class="block hover:text-slate-900 transition">Sandbox</a>
+            <a href="blog.html" class="block text-brand font-bold transition">Blog</a>
+            <a href="comics.html" class="block hover:text-slate-900 transition">Comics</a>
+            <a href="security.html" class="block hover:text-slate-900 transition">Security</a>
+            <a href="https://docs.kavros.ai" class="block hover:text-slate-900 transition">Docs</a>
+            <a href="sandbox.html" class="block bg-brand hover:bg-blue-500 text-white px-4 py-2 rounded-md font-medium transition text-center">Interactive Demo</a>
+        </div>
+    </nav>
+
+    <!-- Article Header -->
+    <section class="pt-40 pb-10 px-6 text-center">
+        <div class="max-w-3xl mx-auto">
+            <span class="text-xs font-mono text-blue-700 bg-blue-100 px-2 py-1 rounded">Answers · Visibility</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mt-6 mb-4 leading-tight">How do you track which APIs an agent can actually call?</h1>
+            <p class="text-lg text-slate-400">Four sources answer four different questions, and the one a security review asks — what was it authorized to do, at runtime — is usually the one nobody has.</p>
+            <div class="flex items-center justify-center text-xs text-slate-500 mt-8 border-b border-slate-200 pb-8">
+                <span>8 min read</span>
+                <span class="mx-2">•</span>
+                <span>December 2026</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Body -->
+    <article class="pb-16 px-6">
+        <div class="max-w-3xl mx-auto space-y-6 text-slate-400 leading-relaxed">
+
+            <p class="text-lg text-slate-600">A security review asks a simple-sounding question — "why does this agent have write access to eight production services?" — and the honest answer in most organizations is a shrug with three partial explanations attached.</p>
+            <p>The shrug is not negligence. It is a data-model problem: four systems each hold a piece of the answer, and none of them holds the answer. The fix is to know which piece you are looking at before you go hunting.</p>
+
+            <h2 class="text-3xl font-bold text-slate-900 pt-8">The four sources, and what each one actually knows</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm border-collapse mt-4">
+                    <thead>
+                        <tr class="text-left text-slate-900 border-b border-slate-300">
+                            <th class="py-2 pr-4 font-bold">Source</th>
+                            <th class="py-2 pr-4 font-bold">The question it answers</th>
+                            <th class="py-2 pr-4 font-bold">Where it lives</th>
+                            <th class="py-2 font-bold">How it goes wrong</th>
+                        </tr>
+                    </thead>
+                    <tbody class="align-top">
+                        <tr class="border-b border-slate-200">
+                            <td class="py-3 pr-4 text-slate-900 font-semibold">Declared tools</td>
+                            <td class="py-3 pr-4">What we told the agent exists</td>
+                            <td class="py-3 pr-4">Code / framework config</td>
+                            <td class="py-3">Drifts with every deploy; nobody approves the diff</td>
+                        </tr>
+                        <tr class="border-b border-slate-200">
+                            <td class="py-3 pr-4 text-slate-900 font-semibold">Credential scope</td>
+                            <td class="py-3 pr-4">What the identity may reach</td>
+                            <td class="py-3 pr-4">IAM, DB grants, API key scopes</td>
+                            <td class="py-3">Coarse and static; usually wider than any single task</td>
+                        </tr>
+                        <tr class="border-b border-slate-200">
+                            <td class="py-3 pr-4 text-slate-900 font-semibold">Observed calls</td>
+                            <td class="py-3 pr-4">What it did</td>
+                            <td class="py-3 pr-4">App logs, APM, CloudTrail</td>
+                            <td class="py-3">After the fact; shows only what succeeded</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 pr-4 text-slate-900 font-semibold">Runtime authority</td>
+                            <td class="py-3 pr-4">What it was <em>allowed</em> to do, per request</td>
+                            <td class="py-3 pr-4">Policy evaluated at enforcement time</td>
+                            <td class="py-3">Usually absent — which is the whole gap</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="text-3xl font-bold text-slate-900 pt-8">Why logs cannot answer it, even in principle</h2>
+            <p>Logs record outcomes. A request that was refused before it left produces no upstream entry, no APM span, no CloudTrail event — because nothing happened at the destination. That is the correct behavior for the system and a blind spot for the question.</p>
+            <p>So the most important half of the picture is invisible: <strong class="text-slate-900">the attempts that were stopped.</strong> If you have ever answered "has this agent ever tried to reach somewhere it shouldn't?" with "no incidents logged", you have described a logging gap, not an absence of attempts. Blocked attempts are the leading indicator; successful calls are the lagging one.</p>
+            <p>There is a second blind spot in the credential. An agent that authenticates as a service account inherits everything that account can do, and the IdP records exactly one useful fact — that authentication happened. It does not know which tool the agent then chose, or whether a human ever approved that tool for this workload.</p>
+
+            <h2 class="text-3xl font-bold text-slate-900 pt-8">The inventory that finds the gap</h2>
+            <p>Build a table with one row per write-capable target and four columns. This is deliberately small enough to do by hand for one agent, which is how you find out whether it is worth automating.</p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm border-collapse mt-4">
+                    <thead>
+                        <tr class="text-left text-slate-900 border-b border-slate-300">
+                            <th class="py-2 pr-4 font-bold">Target</th>
+                            <th class="py-2 pr-4 font-bold">Declared?</th>
+                            <th class="py-2 pr-4 font-bold">Granted?</th>
+                            <th class="py-2 pr-4 font-bold">Observed?</th>
+                            <th class="py-2 font-bold">Approved by</th>
+                        </tr>
+                    </thead>
+                    <tbody class="align-top">
+                        <tr class="border-b border-slate-200">
+                            <td class="py-3 pr-4 font-mono text-slate-900">payments.refund</td>
+                            <td class="py-3 pr-4">yes</td>
+                            <td class="py-3 pr-4">yes</td>
+                            <td class="py-3 pr-4">yes</td>
+                            <td class="py-3"><strong class="text-slate-900">— nobody can say</strong></td>
+                        </tr>
+                        <tr class="border-b border-slate-200">
+                            <td class="py-3 pr-4 font-mono text-slate-900">crm.export</td>
+                            <td class="py-3 pr-4">no</td>
+                            <td class="py-3 pr-4">yes</td>
+                            <td class="py-3 pr-4">no</td>
+                            <td class="py-3"><strong class="text-slate-900">latent capability</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 pr-4 font-mono text-slate-900">tickets.write</td>
+                            <td class="py-3 pr-4">yes</td>
+                            <td class="py-3 pr-4">yes</td>
+                            <td class="py-3 pr-4">yes</td>
+                            <td class="py-3">named, dated — fine</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Two findings fall out immediately, and neither requires a product:</p>
+            <ul class="list-disc list-inside space-y-2 ml-4">
+                <li><strong class="text-slate-900">Granted but not approved</strong> — the first row. The agent can do it; no human ever decided it should. This is the finding a reviewer will write down.</li>
+                <li><strong class="text-slate-900">Granted but not declared</strong> — the second row. The tool list does not mention it, so no one reviewing the code will see it, and the credential still reaches it. Latent capability is how "8 production services" happens.</li>
+            </ul>
+            <p>The fourth column is the one that takes work, because "approved by" requires a place where approval is a recorded act rather than a memory. That place is the policy, and it has to be enforced somewhere the agent cannot edit.</p>
+
+            <h2 class="text-3xl font-bold text-slate-900 pt-8">What a runtime record gives you that the four sources do not</h2>
+            <p>If every attempt — allowed or refused — produces a decision record containing the policy revision, the target, the data classification, and the outcome, then the four columns stop being a spreadsheet you maintain and become a query:</p>
+            <ul class="list-disc list-inside space-y-2 ml-4">
+                <li>Which targets did this workload attempt that it was not authorized for, and when did that start?</li>
+                <li>Which policy revision authorized this call, and who signed it?</li>
+                <li>What did the agent try to send, and did the payload check refuse it?</li>
+            </ul>
+            <p>Kavros produces that record at the egress boundary: signed policy verified inside an AWS Nitro Enclave, DLP before forward, a halt enforced outside the agent, and a hash-chained audit trail per decision. It also publishes a coverage view showing which provider-bound requests it observed and what it cannot see — because a visibility product that claims to see everything is lying about the one thing you hired it for.</p>
+
+            <h2 class="text-3xl font-bold text-slate-900 pt-8">What this page does not claim</h2>
+            <ul class="list-disc list-inside space-y-2 ml-4">
+                <li><strong class="text-slate-900">Not that every call can be attributed.</strong> Calls that never traverse the boundary — local tools, in-process actions — are outside an egress record, and any honest coverage view says so.</li>
+                <li><strong class="text-slate-900">Not that an allowlist is a data control.</strong> Knowing the destination says nothing about the payload. That is a separate check, run before forward.</li>
+                <li><strong class="text-slate-900">Not that the record makes you compliant.</strong> It is evidence for a review. It does not certify that the policy was right.</li>
+            </ul>
+
+            <div class="flex flex-col md:flex-row justify-center gap-4 pt-8">
+                <a href="agent-permissions-checklist.html" data-goatcounter-click="answers-checklist" class="bg-brand hover:bg-blue-500 text-white px-6 py-3 rounded-md font-bold transition">Take the one-page checklist</a>
+                <a href="sandbox.html" data-goatcounter-click="answers-sandbox" class="bg-slate-100 hover:bg-slate-200 text-slate-600 px-6 py-3 rounded-md font-bold border border-slate-300 transition">See a blocked target in the sandbox</a>
+            </div>
+
+            <p class="text-sm text-slate-500 pt-8 border-t border-slate-200">Related reading: <a href="where-to-enforce-agent-limits.html" class="text-brand hover:text-blue-300">Where do you enforce limits on what your agent can do?</a> · <a href="agent-permissions.html" class="text-brand hover:text-blue-300">How do you control what an AI agent is allowed to do?</a> · <a href="prove-what-your-agent-touched.html" class="text-brand hover:text-blue-300">Can you prove what your AI agent touched?</a></p>
+        </div>
+    </article>
+
+    <script>
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        });
+    </script>
+
+<!-- Goat counter analytics -->
+<script data-goatcounter="https://kavros.goatcounter.com/count"
+       async src="/count.js"></script>
+
+</body>
+</html>

@@ -6,8 +6,44 @@
     <description>Technical briefs on governing AI agents, employee AI chat, and AI workflows — signed policy, DLP before egress, and cryptographic evidence.</description>
     <language>en</language>
     <copyright>Kavros</copyright>
-    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://kavros.ai/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>How do you control what an AI agent is allowed to do?</title>
+      <link>https://kavros.ai/agent-permissions.html</link>
+      <guid isPermaLink="true">https://kavros.ai/agent-permissions.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Anoop Kulkarni</dc:creator>
+      <description>A service account, in-agent checks, a system prompt and a gateway all enforce something. None of them answers what a security review asks once the agent is fooled. Includes a 10-minute permission inventory.</description>
+    </item>
+
+    <item>
+      <title>Where do you enforce limits on what an agent can do?</title>
+      <link>https://kavros.ai/where-to-enforce-agent-limits.html</link>
+      <guid isPermaLink="true">https://kavros.ai/where-to-enforce-agent-limits.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Anoop Kulkarni</dc:creator>
+      <description>The four enforcement points ranked by the trust boundary they cross, what each one survives, and the ten-minute test that shows which layer you actually have.</description>
+    </item>
+
+    <item>
+      <title>How do you track which APIs an agent can actually call?</title>
+      <link>https://kavros.ai/which-apis-can-an-agent-call.html</link>
+      <guid isPermaLink="true">https://kavros.ai/which-apis-can-an-agent-call.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Anoop Kulkarni</dc:creator>
+      <description>Declared tools, credential scope, observed calls and runtime authority are four different answers. Why logs cannot show blocked attempts, and the four-column inventory that finds the gap.</description>
+    </item>
+
+    <item>
+      <title>Agent permissions checklist</title>
+      <link>https://kavros.ai/agent-permissions-checklist.html</link>
+      <guid isPermaLink="true">https://kavros.ai/agent-permissions-checklist.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Anoop Kulkarni</dc:creator>
+      <description>Eight questions on one printable page: what the agent may touch, who approved it, what stops it, and what the control cannot see.</description>
+    </item>
 
     <item>
       <title>Fail closed, on purpose: when the gate can't be verified</title>

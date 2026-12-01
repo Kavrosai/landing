@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How do you control what an AI agent is allowed to do? | Kavros</title>
+    <meta name="description" content="Four ways teams control what an AI agent may do today — a service account, checks inside the agent, an API gateway, IAM — where each one fails once the agent is tricked, and the layer that does not depend on the agent's cooperation. Includes a 10-minute permission inventory.">
+    <meta property="og:title" content="How do you control what an AI agent is allowed to do?">
+    <meta property="og:description" content="A service account, a framework allowlist, a gateway and IAM all enforce something. None of them answers the question a security review actually asks.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://kavros.ai/agent-permissions.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#3b82f6',
+                        page: '#f8fafc',
+                        card: '#ffffff'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Menlo', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+    <link rel="canonical" href="https://kavros.ai/agent-permissions.html">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How do you control what an AI agent is allowed to do?",
+      "description": "Four ways teams control what an AI agent may do today, where each one fails once the agent is tricked, and the layer that does not depend on the agent's cooperation. Includes a 10-minute permission inventory.",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "author": { "@type": "Person", "name": "Anoop Kulkarni" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kavros",
+        "url": "https://kavros.ai/",
+        "logo": { "@type": "ImageObject", "url": "https://kavros.ai/assets/logo.svg" }
+      },
+      "image": "https://kavros.ai/og-image.png",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://kavros.ai/agent-permissions.html" },
+      "inLanguage": "en"
+    }
+    </script>
+    <meta property="og:image" content="https://kavros.ai/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://kavros.ai/og-image.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>body { background-color: #f8fafc; }</style>
+</head>
+
+<body class="bg-page text-slate-600 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white/80 backdrop-blur-md z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-xl font-bold text-slate-900">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'></path></svg>
+                Kavros
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm items-center">
+                <a href="index.html#products" class="hover:text-slate-900 transition">Products</a>
+                <a href="agents-built-for-you.html" class="hover:text-slate-900 transition">Built for you</a>
+                <a href="sandbox.html" class="hover:text-slate-900 transition">Sandbox</a>
+                <a href="blog.html" class="text-brand font-bold transition">Blog</a>
+                <a href="comics.html" class="hover:text-slate-900 transition">Comics</a>
+                <a href="security.html" class="hover:text-slate-900 transition">Security</a>
+                <a href="https://docs.kavros.ai" class="hover:text-slate-900 transition">Docs</a>
+                <a href="sandbox.html" class="bg-brand hover:bg-blue-500 text-white px-4 py-2 rounded-md font-medium transition">Interactive Demo</a>
+            </div>
+            <button id="menu-btn" class="md:hidden text-slate-600 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden flex-col space-y-3 px-6 pb-4 text-sm">
+            <a href="index.html#products" class="block hover:text-slate-900 transition">Products</a>
+            <a href="agents-built-for-you.html" class="block hover:text-slate-900 transition">Built for you</a>
+            <a href="sandbox.html" class="block hover:text-slate-900 transition">Sandbox</a>
+            <a href="blog.html" class="block text-brand font-bold transition">Blog</a>
+            <a href="comics.html" class="block hover:text-slate-900 transition">Comics</a>
+            <a href="security.html" class="block hover:text-slate-900 transition">Security</a>
+            <a href="https://docs.kavros.ai" class="block hover:text-slate-900 transition">Docs</a>
+            <a href="sandbox.html" class="block bg-brand hover:bg-blue-500 text-white px-4 py-2 rounded-md font-medium transition text-center">Interactive Demo</a>
+        </div>
+    </nav>
+
+    <!-- Article Header -->
+    <section class="pt-40 pb-10 px-6 text-center">
+        <div class="max-w-3xl mx-auto">
+            <span class="text-xs font-mono text-blue-700 bg-blue-100 px-2 py-1 rounded">Answers · Agent permissions</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mt-6 mb-4 leading-tight">How do you control what an AI agent is allowed to do?</h1>
+            <p class="text-lg text-slate-400">Four controls teams use today, where each one fails once the agent is fooled, and the one that does not depend on the agent's cooperation. Including a 10-minute inventory you can run on your own system.</p>
+            <div class="flex items-center justify-center text-xs text-slate-500 mt-8 border-b border-slate-200 pb-8">
+                <span>9 min read</span>
+                <span class="mx-2">•</span>
+                <span>December 2026</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Body -->
+    <article class="pb-16 px-6">
+        <div class="max-w-3xl mx-auto space-y-6 text-slate-400 leading-relaxed">
+
+            <p class="text-lg text-slate-600">The question changes the moment an agent stops answering and starts acting. An agent that reads a ticket is a data problem. An agent that can close one, refund a customer, or call a payment API is an authority problem, and the question becomes: what is it allowed to do, who decided that, and what happens when the model is wrong?</p>
+            <p>This is the most-repeated question in the places where teams building agents actually talk — the same thread appears in r/AI_Agents, r/devops and r/LangChain most weeks, usually right after a security review asks why an intake agent has write access to eight production services. The answers in those threads are good and honest, and they tend to converge on one of four controls. Here is what each one actually enforces.</p>
+
+            <h2 class="text-3xl font-bold text-slate-900 pt-8">Option 1 — a dedicated service account with least privilege</h2>
+            <p>The common baseline, and better than sharing a human's credentials. The agent gets its own identity, a scoped role, and no more than the job needs.</p>
+            <p><strong class="text-slate-900">What it enforces:</strong> what the <em>credential</em> can reach, for as long as the credential is valid.</p>
+            <p><strong class="text-slate-900">Where it fails:</strong> the scope is coarse and static. If the agent needs to write to one table, the credential usually can write to the table. It is valid at 3am, on inputs nobody reviewed, with no notion of which task the call belongs to. And the harder question — who approved granting that scope, and when — usually has no answer, because the grant was a Terraform change in a pull request nobody remembers.</p>
+
+            <h2 class="text-3xl font-bold text-slate-900 pt-8">Option 2 — checks inside the agent's own code</h2>
+            <p>Most frameworks give you a tool list and a hook. You name the tools the agent may call and reject anything else.</p>
+            <p><strong class="text-slate-900">What it enforces:</strong> which tools the process knows about — a claim about the code, not about the request.</p>
+            <p><strong class="text-slate-900">Where it fails:</strong> two ways, both structural. First, the allowlist is what you told the process exists; the agent still chooses among those tools, on whatever input it received. A prompt-injected agent picking a permitted tool is fully inside the allowlist. Second, the check lives in the same trust boundary as the thing it is checking. A bad deploy, a dependency, or a new tool added by an engineer widens what the agent can do, and the policy file moves with it — no approval step, no separate record. One engineer described exactly this in r/AI_Agents: the tool list is what we told it exists, not what it is allowed to do at runtime.</p>
+
+            <h2 class="text-3xl font-bold text-slate-900 pt-8">Option 3 — instructions in the system prompt</h2>
+            <p>Cheap, immediate, and not a control. A system prompt is an input to the model, and prompt injection is the attack that targets model inputs. Saying "never email customers without approval" changes the model's disposition; it does not create a gate. When it holds, it holds because the model cooperated.</p>
+            <p>Keep the instructions — they improve behavior. Do not count them as the boundary.</p>
+
+            <h2 class="text-3xl font-bold text-slate-900 pt-8">Option 4 — the gateway, WAF or IAM layer</h2>
+            <p>The most defensible of the four, because it sits outside the agent and sees every request. An API gateway can reject malformed calls, enforce rate and size limits, and centralize logging. IAM decides whether an identity may call an action.</p>
+            <p><strong class="text-slate-900">Where it fails:</strong> these layers authorize an <em>identity</em>, not a <em>task</em>. A gateway sees a valid credential and a well-formed request; it does not know the agent was told to do this by text inside a PDF, that a human approved a narrower scope last Tuesday, or that this particular destination was never on the list. IAM answers "may this principal call this API", which for a privileged agent is usually yes.</p>
+
+            <h2 class="text-3xl font-bold text-slate-900 pt-8">The distinction that resolves the question</h2>
+            <p>Availability is not authority. An agent should be able to <em>attempt</em> anything inside a scope a named human approved, and nothing outside it — regardless of what the model was persuaded to try. That means the decision has to be made:</p>
+            <ul class="list-disc list-inside space-y-2 ml-4">
+                <li><strong class="text-slate-900">outside the agent</strong>, so a compromised or confused model cannot waive it;</li>
+                <li><strong class="text-slate-900">on the request, before it leaves</strong>, so the check applies to this payload and this destination, not to the process in general;</li>
+                <li><strong class="text-slate-900">against a policy that is signed and verified at enforcement time</strong>, so a policy file that changes without approval stops working instead of quietly widening;</li>
+                <li><strong class="text-slate-900">with a record per decision, allowed and blocked</strong>, so the answer to "what was it allowed to do" is a log line and not a reconstruction.</li>
+            </ul>
+            <p>That is the design Kavros ships: signed policy verified inside an AWS Nitro Enclave at the egress boundary, DLP inspection before anything forwards, an out-of-process halt that quotes the operator's stated reason, and a hash-chained record of every allowed and blocked request. The agent needs no code changes, because the control does not ask the agent's permission.</p>
+
+            <h2 class="text-3xl font-bold text-slate-900 pt-8">The 10-minute permission inventory</h2>
+            <p>You can answer most of this without buying anything. Do it once per agent that can write.</p>
+            <ol class="list-decimal list-inside space-y-2 ml-4">
+                <li><strong class="text-slate-900">List the declared tools</strong> from the code or framework config. That is what the agent believes it can call.</li>
+                <li><strong class="text-slate-900">List the effective permissions</strong> of the credential it actually runs as — from IAM, the cloud console, the database grants, or the API key's scopes. Not the intended role: the effective one.</li>
+                <li><strong class="text-slate-900">Diff them.</strong> Every permission the credential holds that no declared tool uses is either a latent capability or a forgotten grant. Either way it is reachable if the agent is persuaded to use it.</li>
+                <li><strong class="text-slate-900">For each write-capable action, name the human who approved it.</strong> Not the team, not the ticket — a person and a date. If you cannot, that is the finding, and it is the same finding a security review will make.</li>
+                <li><strong class="text-slate-900">Ask what the last blocked attempt was.</strong> If the honest answer is "there are none, because nothing blocks", you have observability, not enforcement. Logs record what happened; they cannot record what was stopped.</li>
+            </ol>
+            <p>Most teams finish step 4 with a list of grants and no names beside them. That is normal, and it is fixable — but only if the decision point is somewhere a name can be attached to it.</p>
+
+            <h2 class="text-3xl font-bold text-slate-900 pt-8">What this page does not claim</h2>
+            <ul class="list-disc list-inside space-y-2 ml-4">
+                <li><strong class="text-slate-900">Not that a boundary makes an agent safe.</strong> It bounds what a fooled agent can do. The model can still be wrong, and a policy can still be too broad — approval proves a human reviewed the scope, not that the scope is right.</li>
+                <li><strong class="text-slate-900">Not that egress control covers everything.</strong> Actions that never leave the boundary — a local file write, an in-process call — are not egress. Kavros shows which provider-bound requests it observed and, explicitly, what it cannot see.</li>
+                <li><strong class="text-slate-900">Not that any of this is compliance.</strong> It produces evidence for an audit; it does not make anyone compliant.</li>
+            </ul>
+
+            <div class="flex flex-col md:flex-row justify-center gap-4 pt-8">
+                <a href="agent-permissions-checklist.html" data-goatcounter-click="answers-checklist" class="bg-brand hover:bg-blue-500 text-white px-6 py-3 rounded-md font-bold transition">Take the one-page checklist</a>
+                <a href="sandbox.html" data-goatcounter-click="answers-sandbox" class="bg-slate-100 hover:bg-slate-200 text-slate-600 px-6 py-3 rounded-md font-bold border border-slate-300 transition">Run a governed vs ungoverned demo</a>
+            </div>
+
+            <p class="text-sm text-slate-500 pt-8 border-t border-slate-200">Related reading: <a href="where-to-enforce-agent-limits.html" class="text-brand hover:text-blue-300">Where do you enforce limits on what your agent can do?</a> · <a href="which-apis-can-an-agent-call.html" class="text-brand hover:text-blue-300">How do you track which APIs an agent can actually call?</a> · <a href="prove-what-your-agent-touched.html" class="text-brand hover:text-blue-300">Can you prove what your AI agent touched?</a></p>
+        </div>
+    </article>
+
+    <script>
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        });
+    </script>
+
+<!-- Goat counter analytics -->
+<script data-goatcounter="https://kavros.goatcounter.com/count"
+       async src="/count.js"></script>
+
+</body>
+</html>
