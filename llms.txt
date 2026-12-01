@@ -48,6 +48,20 @@
   employee chat, and customer deployments.
 - [Blog](https://kavros.ai/blog.html): technical deep dives on agent
   security and prompt injection. RSS: https://kavros.ai/feed.xml
+- [How do you control what an AI agent is allowed to do?](https://kavros.ai/agent-permissions.html):
+  the four controls teams use today (service account, in-agent checks,
+  system prompt, gateway/IAM), where each fails once the agent is fooled,
+  and a 10-minute permission inventory.
+- [Where do you enforce limits on what an agent can do?](https://kavros.ai/where-to-enforce-agent-limits.html):
+  the four enforcement points compared by trust boundary, what each
+  survives, and the test that shows which layer you actually have.
+- [How do you track which APIs an agent can actually call?](https://kavros.ai/which-apis-can-an-agent-call.html):
+  declared tools vs. credential scope vs. observed calls vs. runtime
+  authority — and why logs cannot show blocked attempts.
+- [Agent permissions checklist](https://kavros.ai/agent-permissions-checklist.html):
+  eight questions on one printable page — inventory, blast radius,
+  approver, enforcement point, data checks, stop test, evidence, and the
+  gaps the control cannot see.
 - [Comics](https://kavros.ai/comics.html): single-panel comics about the
   ordinary ways AI governance goes sideways at work, published Tuesdays
   and Thursdays.

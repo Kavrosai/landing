@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog | Kavros</title>
-    <meta name="description" content="Technical briefs and case studies on governing AI agents, employee AI chat, and AI workflows — signed policy, DLP before egress, and cryptographic evidence.">
+    <meta name="description" content="Answers to the questions teams ask about AI agent permissions and enforcement, plus technical briefs and case studies on governing AI agents, employee chat, and workflows.">
     <meta property="og:title" content="Blog | Kavros">
     <meta property="og:description" content="Insights on securing autonomous AI agents with hardware-enforced attestation.">
     <meta property="og:type" content="website">
@@ -86,6 +86,38 @@
     <!-- Article Body -->
     <article class="pb-20 px-6">
         <div class="max-w-3xl mx-auto space-y-6 text-slate-400 leading-relaxed">
+
+            <div class="pt-2 pb-4 border-b border-slate-200">
+                <h2 class="text-sm font-mono uppercase tracking-wider text-blue-700 mb-1">Answers</h2>
+                <p class="text-sm text-slate-500">The questions teams ask before an agent touches production — answered in the words they use, with a check you can run.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 pb-10">
+                <a href="agent-permissions.html" class="block bg-card p-6 rounded-xl border border-brand/40 hover:border-brand transition">
+                    <span class="text-xs font-mono text-blue-700 bg-blue-100 px-2 py-1 rounded">Agent permissions</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2 leading-snug">How do you control what an AI agent is allowed to do?</h3>
+                    <p class="text-sm text-slate-500">Four controls teams use today, where each fails once the agent is fooled, and a 10-minute permission inventory.</p>
+                </a>
+                <a href="where-to-enforce-agent-limits.html" class="block bg-card p-6 rounded-xl border border-slate-200 hover:border-brand/50 transition">
+                    <span class="text-xs font-mono text-blue-700 bg-blue-100 px-2 py-1 rounded">Enforcement</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2 leading-snug">Where do you enforce limits on what an agent can do?</h3>
+                    <p class="text-sm text-slate-500">Prompt, code, gateway, or outside the agent — compared by the trust boundary each one crosses, plus the test that tells you which you have.</p>
+                </a>
+                <a href="which-apis-can-an-agent-call.html" class="block bg-card p-6 rounded-xl border border-slate-200 hover:border-brand/50 transition">
+                    <span class="text-xs font-mono text-blue-700 bg-blue-100 px-2 py-1 rounded">Visibility</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2 leading-snug">How do you track which APIs an agent can actually call?</h3>
+                    <p class="text-sm text-slate-500">Four sources, four different answers — and why logs can never show you the attempts that were blocked.</p>
+                </a>
+                <a href="agent-permissions-checklist.html" class="block bg-card p-6 rounded-xl border border-slate-200 hover:border-brand/50 transition">
+                    <span class="text-xs font-mono text-blue-700 bg-blue-100 px-2 py-1 rounded">Checklist · printable</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2 leading-snug">Agent permissions checklist</h3>
+                    <p class="text-sm text-slate-500">Eight questions, one page: what it may touch, who approved it, what stops it, and what you cannot see.</p>
+                </a>
+            </div>
+
+            <div class="pb-2 border-b border-slate-200 mb-2">
+                <h2 class="text-sm font-mono uppercase tracking-wider text-slate-500 mb-1">Insights</h2>
+            </div>
 
             <a href="fail-closed-posture.html" class="block bg-card p-8 rounded-xl border border-brand/40 hover:border-brand transition mb-12">
                 <span class="text-xs font-mono text-blue-700 bg-blue-100 px-2 py-1 rounded">Posture · New</span>
