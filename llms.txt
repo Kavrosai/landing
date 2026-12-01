@@ -37,9 +37,8 @@
 
 ## Pages
 
-- [Home](https://kavros.ai/): product overview, surfaces, pricing
-  (Business $2,500/mo, Enterprise $7,500/mo, Regulated from $18,000/mo),
-  paid 15-business-day proof offer.
+- [Home](https://kavros.ai/): product overview, surfaces, and the paid
+  15-business-day proof offer.
 - [Interactive sandbox](https://kavros.ai/sandbox.html): runnable attack
   scenarios (agent halt, chat DLP leak, workflow drift) with recorded
   product videos.
