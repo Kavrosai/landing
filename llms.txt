@@ -62,6 +62,11 @@
   eight questions on one printable page — inventory, blast radius,
   approver, enforcement point, data checks, stop test, evidence, and the
   gaps the control cannot see.
+- [What does an auditor ask your AI agent for?](https://kavros.ai/ai-audit-evidence.html):
+  the five artifacts an audit samples for one action — policy revision,
+  approver, signature, payload at decision time, refusals — a printable
+  five-question self-test, and an explicit non-claims section (Kavros is
+  not an auditor and certifies nothing).
 - [Comics](https://kavros.ai/comics.html): single-panel comics about the
   ordinary ways AI governance goes sideways at work, published Tuesdays
   and Thursdays.
