@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kavros Comics — AI at work gets weird fast</title>
-    <meta name="description" content="17 comics about the surprisingly ordinary ways AI governance goes sideways — 8 about AI agents, 9 about employees using AI. New comics Tuesdays and Thursdays.">
+    <meta name="description" content="18 comics about the surprisingly ordinary ways AI governance goes sideways — 9 about AI agents, 9 about employees using AI. New comics Tuesdays and Thursdays.">
     <meta property="og:title" content="Kavros Comics — AI at work gets weird fast">
-    <meta property="og:description" content="8 comics about AI agents. 9 about employees using AI. One recurring lesson: capability and control need to travel together.">
+    <meta property="og:description" content="9 comics about AI agents. 9 about employees using AI. One recurring lesson: capability and control need to travel together.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kavros.ai/comics.html">
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
@@ -85,7 +85,7 @@
                 AI at work gets weird fast.
             </h1>
             <p class="text-lg text-slate-500 mb-4">
-                8 comics about AI agents. 9 about employees using AI.
+                9 comics about AI agents. 9 about employees using AI.
             </p>
             <p class="text-slate-500">
                 One recurring lesson: capability and control need to travel together.
@@ -99,7 +99,7 @@
             <div class="bg-card border border-slate-200 rounded-xl p-6">
                 <div class="flex items-center justify-between mb-2">
                     <h2 class="text-xl font-bold text-slate-900">KAV at Work</h2>
-                    <span class="text-xs font-mono text-brand bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full">8 comics</span>
+                    <span class="text-xs font-mono text-brand bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full">9 comics</span>
                 </div>
                 <p class="text-sm text-brand font-medium mb-2">When AI acts.</p>
                 <p class="text-sm text-slate-500">KAV is a small robot with a job to do and a boundary it keeps running into. What happens when agents take action — and what has to exist before they do.</p>
@@ -176,6 +176,14 @@
         //      gh pr create --fill --base main && gh pr merge --squash --delete-branch
         //      (GitHub Pages deploys in about a minute; verify the id appears live.)
         const COMICS = [
+            {
+                series: 'agents',
+                id: 'agent_12',
+                date: 'Dec 8',
+                title: 'Someone changed the rule. Who approved it?',
+                file: '/assets/comics/agent-12.jpg',
+                alt: 'Comic: KAV the robot gestures at a tower of paper taller than he is — “We have records!” A colleague with a clipboard asks “Who approved the change?” and KAV answers “...Which page?” In the second panel she points at a card reading “Proposed — engineer / Approved — manager / Signed — signer / Policy version 8” and says “Found it”; KAV, still deflated, answers “That was faster.” Footer: an audit trail should answer “who” without a meeting — find who proposed, approved, and signed a policy change.'
+            },
             {
                 series: 'humans',
                 id: 'employee_10',
